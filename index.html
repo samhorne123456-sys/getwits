@@ -45,8 +45,8 @@
 
     <div class="highlight">
       <strong>Short version:</strong> WITS? identifies songs for you. To do that, it temporarily processes
-      audio snippets and images on third-party AI servers. We store only what you need to use the app â€”
-      your song history and daily usage count. We never sell your data.
+      audio snippets and images through our secure backend server. We store only what you need to use the
+      app â€” your song history and daily usage count. We never sell your data.
     </div>
 
     <h2>1. Who We Are</h2>
@@ -58,55 +58,70 @@
 
     <h2>2. Information We Collect</h2>
 
-    <p><strong>a) Account identifier</strong></p>
+    <p><strong>a) Anonymous user identifier</strong></p>
     <p>
       When you first open the app, we automatically create an anonymous user ID using Firebase Authentication
-      (Google). This ID is a random string with no personal details attached. If you choose to sign in with
-      Google, your Google account email and display name are associated with your ID so you can restore your
-      history across devices.
+      (Google). This ID is a random string with no personal details attached. It is used solely to associate
+      your usage count and song history with your device. We do not collect your name, email address, or
+      any other personal information unless you choose to contact us.
     </p>
 
     <p><strong>b) Song history</strong></p>
     <p>
-      Every song you successfully identify is saved to your personal history in our database (Google Firestore).
-      This includes the song title, artist name, album name, the method used (microphone or camera), and the
-      time of identification. You can delete individual entries or your entire history at any time from within
-      the app.
+      Every song you successfully identify is saved to your personal history in our cloud database (Google
+      Firestore). This includes the song title, artist name, album name, the method used (microphone or
+      camera scan), and the time of identification. You can delete individual entries or your entire history
+      at any time from within the app.
     </p>
 
-    <p><strong>c) Usage count</strong></p>
+    <p><strong>c) Daily usage count</strong></p>
     <p>
-      We store a daily counter tied to your user ID to enforce the free-tier limit of 5 identifications per day.
-      This counter resets each day and contains no personal information beyond the date and count.
+      We store a daily counter tied to your anonymous user ID to apply the free-tier limit of 5
+      identifications per day. This counter contains only the current date and a number â€” nothing else.
+      It resets every day.
     </p>
 
     <p><strong>d) Subscription status</strong></p>
     <p>
-      If you purchase a WITS? Pro subscription, RevenueCat (our billing provider) manages your purchase receipt
-      and entitlement status. We receive only a confirmation that a valid subscription exists â€” we do not see
-      your payment card or billing details.
+      If you purchase a WITS? Pro subscription, RevenueCat (our billing provider) manages your purchase
+      receipt and confirms whether a valid subscription is active. We receive only a true/false confirmation
+      of your entitlement â€” we never see your payment card, billing address, or transaction details.
     </p>
 
-    <p><strong>e) Audio recordings</strong></p>
+    <p><strong>e) Audio recordings (Listen feature)</strong></p>
     <p>
       When you use the Listen feature, the app records approximately 10 seconds of audio from your microphone.
-      This recording is sent to <strong>ACRCloud</strong> (an audio recognition service) to identify the song.
-      <strong>We do not store the audio recording.</strong> ACRCloud's own privacy policy applies to their
-      handling of this data: <a href="https://www.acrcloud.com/privacy" target="_blank">acrcloud.com/privacy</a>.
+      This recording is transmitted over an encrypted (HTTPS) connection to our backend server, hosted by
+      <strong>Railway.app</strong>. Our backend passes the audio to <strong>ACRCloud</strong> (an audio
+      fingerprint recognition service) to identify the song. <strong>Neither we nor Railway store the audio
+      recording</strong> â€” it is processed in memory and immediately discarded after a result is returned.
+      ACRCloud's privacy policy governs their handling of the fingerprint data:
+      <a href="https://www.acrcloud.com/privacy" target="_blank">acrcloud.com/privacy</a>.
     </p>
 
-    <p><strong>f) Images</strong></p>
+    <p><strong>f) Images (Scan feature)</strong></p>
     <p>
-      When you use the Scan feature, the photo you take or select from your gallery is sent to
-      <strong>Google Gemini</strong> (Google's AI service) to identify album art or music text.
-      <strong>We do not store the image.</strong> Google's privacy policy applies:
+      When you use the Scan feature, the photo you take or choose from your gallery is transmitted over
+      an encrypted (HTTPS) connection to our backend server, hosted by <strong>Railway.app</strong>.
+      Our backend passes the image to <strong>Google Gemini</strong> (Google's AI service) to identify
+      album art, track listings, or music text. <strong>Neither we nor Railway store the image</strong> â€”
+      it is processed in memory and immediately discarded after a result is returned. Google's privacy policy
+      governs Gemini's handling of the data:
       <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>.
+    </p>
+
+    <p><strong>g) Music streaming app launches</strong></p>
+    <p>
+      When you tap "Open in Spotify", "Open in YouTube Music", or "Open in Apple Music", the app passes
+      your search query (song title and artist name) to that streaming service. This opens the respective
+      app or website. We do not control what those services do with the query, and their own privacy
+      policies apply.
     </p>
 
     <h2>3. How We Use Your Information</h2>
     <ul>
-      <li>To identify songs on your behalf</li>
-      <li>To display and maintain your song history</li>
+      <li>To identify songs on your behalf via our backend</li>
+      <li>To display and maintain your personal song history</li>
       <li>To enforce the free daily identification limit</li>
       <li>To verify and apply your Pro subscription</li>
       <li>To respond to support requests</li>
@@ -114,32 +129,31 @@
     <p>We do not use your data for advertising, profiling, or any purpose beyond operating the app.</p>
 
     <h2>4. Third-Party Services</h2>
-    <p>The following third-party services process data on our behalf:</p>
+    <p>The following third-party services process data on our behalf. Each has its own privacy policy:</p>
     <ul>
-      <li><strong>Firebase Authentication & Firestore</strong> (Google LLC) â€” user identity and data storage</li>
-      <li><strong>ACRCloud</strong> â€” audio fingerprint recognition</li>
-      <li><strong>Google Gemini API</strong> (Google LLC) â€” image-based music identification</li>
-      <li><strong>RevenueCat</strong> â€” subscription billing and management</li>
-      <li><strong>Google Play / Apple App Store</strong> â€” payment processing</li>
+      <li><strong>Firebase Authentication &amp; Firestore</strong> (Google LLC) â€” anonymous user identity and data storage â€” <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></li>
+      <li><strong>Railway.app</strong> â€” backend server hosting; processes audio and image data in memory, does not store it â€” <a href="https://railway.app/legal/privacy" target="_blank">railway.app/legal/privacy</a></li>
+      <li><strong>ACRCloud</strong> â€” audio fingerprint recognition â€” <a href="https://www.acrcloud.com/privacy" target="_blank">acrcloud.com/privacy</a></li>
+      <li><strong>Google Gemini API</strong> (Google LLC) â€” image-based music identification â€” <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></li>
+      <li><strong>RevenueCat</strong> â€” subscription billing and entitlement management â€” <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Google Play / Apple App Store</strong> â€” payment processing for subscriptions</li>
     </ul>
-    <p>
-      Each of these providers has their own privacy policies and data processing terms. We have agreements
-      in place requiring them to protect your data in line with applicable law.
-    </p>
 
     <h2>5. Device Permissions</h2>
     <ul>
-      <li><strong>Microphone</strong> â€” used only when you actively tap "Start Listening". Never recorded in the background.</li>
+      <li><strong>Microphone</strong> â€” used only when you actively tap "Start Listening". The app never records audio in the background.</li>
       <li><strong>Camera</strong> â€” used only when you tap "Take Photo" on the Scan screen.</li>
-      <li><strong>Photo library</strong> â€” used only when you tap "Pick from Gallery".</li>
+      <li><strong>Photo library / gallery</strong> â€” used only when you tap "Pick from Gallery". We do not browse or index your photo library.</li>
+      <li><strong>Internet</strong> â€” required to communicate with our backend and third-party services.</li>
     </ul>
-    <p>You can revoke these permissions at any time in your device settings.</p>
+    <p>You can revoke microphone and camera permissions at any time in your device settings. Revoking them will disable the relevant features.</p>
 
     <h2>6. Data Retention</h2>
     <p>
       Your song history is kept until you delete it or request account deletion. Daily usage counters
-      are overwritten each day. If you delete the app without requesting account deletion, your data
-      remains in our database and will be accessible if you reinstall.
+      are overwritten each day and contain no personal information. If you uninstall the app without
+      requesting account deletion, your history remains in our database and will be restored if you
+      reinstall.
     </p>
     <p>
       To request full deletion of your account and all associated data, email us at
@@ -147,37 +161,39 @@
       <strong>"Delete my account"</strong>. We will process your request within 30 days.
     </p>
 
-    <h2>7. Your Rights (GDPR & Similar Laws)</h2>
+    <h2>7. Your Rights (GDPR &amp; Similar Laws)</h2>
     <p>
       Depending on where you live, you may have the right to access, correct, export, or delete your
-      personal data. You may also have the right to object to or restrict certain processing.
+      personal data, and to object to or restrict certain processing. To exercise any of these rights,
+      contact us at <a href="mailto:support@getwits.app">support@getwits.app</a>.
+      We will respond within 30 days.
     </p>
     <p>
-      To exercise any of these rights, contact us at
-      <a href="mailto:support@getwits.app">support@getwits.app</a>.
-      We will respond within 30 days. If you are in the EU/EEA and believe we are not handling your data
-      correctly, you have the right to lodge a complaint with your local data protection authority.
+      If you are in the EU/EEA and believe we are not handling your data lawfully, you have the right
+      to lodge a complaint with your local data protection authority.
     </p>
 
     <h2>8. Children's Privacy</h2>
     <p>
       WITS? is not directed at children under the age of 13 (or 16 in the EU). We do not knowingly
-      collect personal information from children. If you believe a child has provided us with personal
-      data, please contact us and we will delete it promptly.
+      collect personal information from children. If you believe a child has used the app and their
+      data should be removed, contact us at <a href="mailto:support@getwits.app">support@getwits.app</a>
+      and we will delete it promptly.
     </p>
 
     <h2>9. Data Security</h2>
     <p>
-      All data is transmitted over HTTPS. Data stored in Firestore is protected by Firebase security
-      rules that ensure each user can only access their own data. Subscription receipts are handled
-      by RevenueCat using industry-standard encryption.
+      All data in transit is encrypted using HTTPS/TLS. Audio and image data sent to our backend is
+      processed in memory only and never written to disk or stored in any database. Data stored in
+      Firestore is protected by security rules ensuring each user can only access their own records.
+      Subscription information is handled by RevenueCat using industry-standard encryption.
     </p>
 
     <h2>10. Changes to This Policy</h2>
     <p>
       We may update this policy from time to time. When we do, we will update the "Last updated" date
-      at the top. For significant changes, we will notify users within the app. Continued use of WITS?
-      after changes are posted constitutes acceptance of the updated policy.
+      at the top of this page. For significant changes, we will notify users within the app. Continued
+      use of WITS? after changes are posted constitutes your acceptance of the updated policy.
     </p>
 
     <h2>11. Contact</h2>
